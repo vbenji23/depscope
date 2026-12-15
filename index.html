@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DepScope — Scanner de dépendances vulnérables</title>
+  <meta name="description" content="Analyse un fichier de dépendances (npm, PyPI, Composer, Maven) et liste les vulnérabilités connues grâce à OSV.dev.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">◎</span> DepScope</div>
+    <p class="tagline">Scanner de dépendances vulnérables · 100 % navigateur · données <a href="https://osv.dev" target="_blank" rel="noopener">OSV.dev</a></p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2><span class="step">1</span> Fichier de dépendances</h2>
+        <span id="detected" class="badge muted">Aucun fichier</span>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <p>Glisse un fichier ici ou <label class="link" for="file">parcours ton disque</label></p>
+        <p class="hint">package.json · package-lock.json · requirements.txt · composer.json · pom.xml</p>
+        <input type="file" id="file" hidden accept=".json,.txt,.xml">
+      </div>
+
+      <textarea id="source" spellcheck="false" placeholder="…ou colle le contenu du fichier ici"></textarea>
+
+      <div class="actions">
+        <div class="demos">
+          <span>Démos :</span>
+          <button class="ghost" data-demo="npm">npm</button>
+          <button class="ghost" data-demo="pypi">PyPI</button>
+          <button class="ghost" data-demo="composer">Composer</button>
+          <button class="ghost" data-demo="maven">Maven</button>
+        </div>
+        <button id="scan" class="primary">Analyser</button>
+      </div>
+    </section>
+
+    <section id="status" class="status hidden" aria-live="polite">
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p id="status-text"></p>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="summary">
+        <div class="score-card">
+          <div id="grade" class="grade">A</div>
+          <div>
+            <div class="label">Score de santé</div>
+            <div id="score" class="score">100/100</div>
+            <div id="pkg-count" class="label"></div>
+          </div>
+        </div>
+        <div class="sev-card sev-CRITICAL"><span id="c-CRITICAL">0</span>Critiques</div>
+        <div class="sev-card sev-HIGH"><span id="c-HIGH">0</span>Élevées</div>
+        <div class="sev-card sev-MEDIUM"><span id="c-MEDIUM">0</span>Moyennes</div>
+        <div class="sev-card sev-LOW"><span id="c-LOW">0</span>Faibles</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2><span class="step">2</span> Résultats</h2>
+          <div class="tools">
+            <label class="check"><input type="checkbox" id="only-vuln"> Paquets vulnérables uniquement</label>
+            <button id="export-md" class="ghost">Export Markdown</button>
+            <button id="export-json" class="ghost">Export JSON</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Paquet</th>
+                <th>Version</th>
+                <th>Vulnérabilités</th>
+                <th>Pire sévérité</th>
+                <th>Version conseillée</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <p id="warnings" class="warnings"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Seuls les noms et versions des paquets sont envoyés à l'API OSV. Rien n'est stocké.
+    · Projet de <a href="https://github.com/vbenji23" target="_blank" rel="noopener">vbenji23</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
