@@ -20,7 +20,7 @@ DepScope lit un fichier de dépendances (npm, PyPI, Composer, Maven), interroge 
 ## Utilisation
 
 Aucune installation, aucune dépendance, aucun build :
-
+ site est en ligne sur https://vbenji23.github.io/depscope/
 ```bash
 git clone https://github.com/vbenji23/depscope.git
 cd depscope
